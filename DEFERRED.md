@@ -1,7 +1,7 @@
 # Pending items
 
 ## Done
-- Domain set to https://ismail-salah-portfolio.vercel.app/ (canonical, og:url, og:image).
+- Domain set to https://the-living-frontier.vercel.app/ (canonical, og:url, og:image).
 - CV added (public/Ismail-Salah-CV.pdf) and linked.
 - Contact email: as9818969@gmail.com.
 

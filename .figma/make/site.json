@@ -9,7 +9,7 @@
     "icon": "/favicon.png"
   },
   "openGraph": {
-    "image": "https://ismail-salah-portfolio.vercel.app/og-cover.jpg"
+    "image": "https://the-living-frontier.vercel.app/og-cover.jpg"
   },
   "accessibility": {
     "addBypassLinks": false,
