@@ -1,0 +1,18 @@
+{
+  "title": "The Living Frontier — Ismail Salah",
+  "description": "Explore The Living Frontier, Ismail Salah’s personal universe of ideas, intelligence and creation at the intersection of AI, business and innovation.",
+  "language": "en",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "https://ismail-salah-portfolio.vercel.app/og-cover.jpg"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

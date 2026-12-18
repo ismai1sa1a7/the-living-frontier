@@ -1,0 +1,106 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Space Grotesk', sans-serif;
+  --font-editorial: 'DM Serif Display', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --color-forest: #101c18;
+  --color-deep: #19372d;
+  --color-teal: #426c67;
+  --color-mist: #a8c4b8;
+  --color-stone: #c5b99f;
+  --color-soft: #dce5dc;
+  --color-moss: #899c77;
+  --color-glow: #b6d9ce;
+  --color-line: #354e44;
+  --animate-gateway: gateway 2.7s ease-out both;
+  --animate-arrive: arrive .55s cubic-bezier(.2,.7,.25,1) both;
+  --animate-intro-copy: intro-copy 1s .6s cubic-bezier(.2,.7,.25,1) both;
+  --animate-signal: signal 2.8s ease-in-out 3;
+  --animate-trace: trace 2.85s ease-in-out both;
+}
+
+@keyframes gateway {
+  from { opacity: .12; scale: 1.07; filter: brightness(.35); }
+  24% { opacity: .28; }
+  71% { opacity: .95; }
+  to { opacity: 1; scale: 1; filter: brightness(1); }
+}
+
+@keyframes intro-copy {
+  from { opacity: .76; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes trace {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .15; }
+  59% { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes signal {
+  50% { box-shadow: 0 0 15px 3px #b6d9ce82; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body { background: #101c18; color: #dce5dc; }
+  dialog::backdrop { background: #060e0cdb; backdrop-filter: blur(7px); }
+  body:has(dialog[open]) { overflow: hidden; }
+  ::selection { background: #b6d9ce; color: #101c18; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Spatial polish: restrained depth and motion that supports the existing identity. */
+.gateway-art {
+  transform: scale(1.025);
+  transition: transform 1.4s cubic-bezier(.2,.7,.25,1), filter 1.4s ease;
+  filter: saturate(.88) contrast(1.04);
+}
+.group:hover .gateway-art {
+  transform: scale(1.055);
+  filter: saturate(1) contrast(1.06) brightness(1.04);
+}
+.discovery-route {
+  stroke-dasharray: 5 7;
+  animation: map-flow 24s linear infinite;
+}
+@keyframes map-flow {
+  to { stroke-dashoffset: -240; }
+}
+.group\/zone h2 {
+  text-wrap: balance;
+}
+.group\/zone :where(p, li) {
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gateway-art { transform: none; transition: none; }
+  .discovery-route { animation: none; }
+}
